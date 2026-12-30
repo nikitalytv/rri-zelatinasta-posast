@@ -1,0 +1,13 @@
+.env*
+node_modules/
+build/
+dist/
+DerivedData/
+.DS_Store
+*.pem
+*.p8
+*.p12
+.gradle/
+.idea/
+*.iml
+local.properties

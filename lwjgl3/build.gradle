@@ -1,0 +1,25 @@
+apply plugin: 'application'
+
+application.mainClass = 'si.um.feri.lytvynenko.posast.lwjgl3.Lwjgl3Launcher'
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+
+    // novejsi LWJGL, da ni opozoril na novejsih verzijah Jave (macOS)
+    constraints {
+        implementation "org.lwjgl:lwjgl:$lwjgl3Version"
+        implementation "org.lwjgl:lwjgl-glfw:$lwjgl3Version"
+        implementation "org.lwjgl:lwjgl-jemalloc:$lwjgl3Version"
+        implementation "org.lwjgl:lwjgl-openal:$lwjgl3Version"
+        implementation "org.lwjgl:lwjgl-opengl:$lwjgl3Version"
+        implementation "org.lwjgl:lwjgl-stb:$lwjgl3Version"
+    }
+}
+
+run {
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
