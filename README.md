@@ -13,7 +13,7 @@ Utemeljitev teme in scenariji uporabe so v datoteki [UTEMELJITEV.md](UTEMELJITEV
 
 ## Zagon
 
-Potrebuješ JDK 17 ali 21.
+Potrebuješ JDK 21.
 
 ```bash
 ./gradlew lwjgl3:run
