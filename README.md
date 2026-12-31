@@ -2,6 +2,8 @@
 
 Neobvezna kolokvijska naloga pri predmetu Razvoj računalniških iger (FERI).
 
+**Avtor:** Nikita Lytvynenko
+
 Majhna igra v libGDX, ki združuje dva primera iz okolja Processing:
 
 - [Soft Body](https://github.com/processing/processing-examples/blob/main/Topics/Simulate/SoftBody/SoftBody.pde) (Ira Greenberg): mehko telo, ki sledi miški,
@@ -55,9 +57,23 @@ Gravitacija, odboj od sten z izgubo energije in trk med mehurčki, ki deluje kot
 - Dodani so rahlo nihanje v mirovanju, oči, hranjenje, točke in časovna omejitev.
 - V libGDX os y kaže navzgor, zato je gravitacija negativna.
 
+## Težave pri prenosu
+
+- **Krivulja.** V libGDX ni pripravljene funkcije, kot je `curveVertex()`, zato je bilo treba tangente in Hermitove bazne funkcije izračunati v kodi.
+- **Hitrost simulacije.** Konstante originala veljajo za 30 korakov na sekundo. Pri 60 korakih jih je bilo treba preračunati, sicer je gibanje drugačno.
+- **Oblika v mirovanju.** Z originalno formulo za napetost je mirujoča pošast petkotnik z ravnimi stranicami, zato je napetost znižana.
+- **Koordinate.** V Processingu os y kaže navzdol, v libGDX navzgor, miško pa je treba z `unproject()` pretvoriti v koordinate sveta.
+
 ## Posnetek zaslona ob koncu igre
 
 ![Konec igre](screenshots/konec.png)
+
+## Viri
+
+- Ira Greenberg: [Soft Body](https://github.com/processing/processing-examples/blob/main/Topics/Simulate/SoftBody/SoftBody.pde)
+- Keith Peters: [Bouncy Bubbles](https://processing.org/examples/bouncybubbles.html)
+- [Processing – curveTightness()](https://processing.org/reference/curveTightness_.html)
+- [libGDX – ShapeRenderer](https://libgdx.com/wiki/graphics/opengl-utils/rendering-shapes)
 
 ## Uporaba umetne inteligence
 
